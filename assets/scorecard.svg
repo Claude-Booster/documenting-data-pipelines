@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="360" viewBox="0 0 700 360" role="img" aria-label="Scorecard 0 findings (SAFE)">
+  <rect width="700" height="360" fill="#0f2a3d"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#ffffff">
+    <text x="40" y="60" font-size="28" font-weight="700">documenting-data-pipelines scorecard</text>
+    <text x="40" y="120" font-size="22" fill="#bfe3dc">Unit and fixture tests</text><text x="460" y="120" font-size="22" font-weight="700">49/49 passed</text>
+    <text x="40" y="170" font-size="22" fill="#bfe3dc">Eval scenarios</text><text x="460" y="170" font-size="22" font-weight="700">6 defined</text>
+    <text x="40" y="220" font-size="22" fill="#bfe3dc">SkillSpector static scan</text><text x="460" y="220" font-size="22" font-weight="700">0 findings (SAFE)</text>
+    <text x="40" y="270" font-size="22" fill="#bfe3dc">Helper script deps</text><text x="460" y="270" font-size="22" font-weight="700">stdlib only</text>
+    <rect x="40" y="305" width="620" height="10" rx="5" fill="#2fb59a"/>
+  </g>
+</svg>
+
+
+
+

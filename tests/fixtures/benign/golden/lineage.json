@@ -1,0 +1,129 @@
+{
+  "edges": [
+    {
+      "from": "crm.customers",
+      "to": "fct_orders"
+    },
+    {
+      "from": "raw.shop.orders",
+      "to": "stg_orders"
+    },
+    {
+      "from": "stg_orders",
+      "to": "fct_orders"
+    }
+  ],
+  "files": [
+    {
+      "columns": [
+        {
+          "derived": false,
+          "expr": "o.order_id",
+          "name": "order_id"
+        },
+        {
+          "derived": false,
+          "expr": "o.customer_id",
+          "name": "customer_id"
+        },
+        {
+          "derived": false,
+          "expr": "c.region",
+          "name": "region"
+        },
+        {
+          "derived": true,
+          "expr": "o.amount_usd * 1.0 as net_amount",
+          "name": "net_amount"
+        },
+        {
+          "derived": false,
+          "expr": "c.email",
+          "name": "email"
+        }
+      ],
+      "config": {
+        "materialized": "table",
+        "unique_key": "order_id"
+      },
+      "ctes": [
+        "customers",
+        "orders"
+      ],
+      "file": "fct_orders.sql",
+      "injection_flags": [],
+      "kind": "sql",
+      "model": "fct_orders",
+      "non_select_statements": [],
+      "pii_hints": [
+        {
+          "basis": "name_only",
+          "class": "contact",
+          "column": "email"
+        }
+      ],
+      "refs": [
+        "stg_orders"
+      ],
+      "sources": [
+        "crm.customers"
+      ],
+      "tables": [
+        "crm.customers",
+        "stg_orders"
+      ]
+    },
+    {
+      "description_count": 1,
+      "file": "schema.yml",
+      "freshness_keys": [
+        "loaded_at_field",
+        "warn_after"
+      ],
+      "injection_flags": [],
+      "kind": "yaml",
+      "names": [
+        "crm",
+        "customers",
+        "fct_orders"
+      ],
+      "owners": {
+        "fct_orders": "data-platform"
+      }
+    },
+    {
+      "columns": [
+        {
+          "derived": false,
+          "expr": "order_id",
+          "name": "order_id"
+        },
+        {
+          "derived": false,
+          "expr": "customer_id",
+          "name": "customer_id"
+        },
+        {
+          "derived": false,
+          "expr": "amount_usd",
+          "name": "amount_usd"
+        }
+      ],
+      "config": {},
+      "ctes": [],
+      "file": "stg_orders.sql",
+      "injection_flags": [],
+      "kind": "sql",
+      "model": "stg_orders",
+      "non_select_statements": [],
+      "pii_hints": [],
+      "refs": [],
+      "sources": [],
+      "tables": [
+        "raw.shop.orders"
+      ]
+    }
+  ],
+  "skipped": [],
+  "truncated": false
+}

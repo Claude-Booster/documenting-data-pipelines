@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="documenting-data-pipelines banner">
+  <rect width="1200" height="300" fill="#0f2a3d"/>
+  <rect x="0" y="280" width="1200" height="20" fill="#2fb59a"/>
+  <g transform="translate(80 0)"><g stroke="#2fb59a" stroke-width="3" fill="none">
+    <path d="M880 90 H940 V150 H1000"/><path d="M880 210 H940 V150"/><path d="M1000 150 H1060"/>
+  </g>
+  <g fill="#e8f3f1"><rect x="840" y="72" width="40" height="36" rx="6"/><rect x="840" y="192" width="40" height="36" rx="6"/><rect x="1000" y="132" width="40" height="36" rx="6"/><rect x="1060" y="132" width="40" height="36" rx="6" fill="#2fb59a"/></g></g>
+  <text x="60" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" fill="#ffffff">documenting-data-pipelines</text>
+  <text x="60" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#bfe3dc">Evidence-tagged docs, lineage, freshness and ownership from SQL and dbt</text>
+  <text x="60" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#8fb8b0">metadata only  |  never runs SQL  |  human-approved writes</text>
+</svg>
+

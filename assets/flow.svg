@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Workflow of documenting-data-pipelines">
+  <rect width="1200" height="420" fill="#f6fafa"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f2a3d"/></marker></defs>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#0f2a3d">
+    <rect x="20" y="60" width="150" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="95" y="95">1 Scope and</text><text x="95" y="117">guard</text>
+    <rect x="200" y="60" width="150" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="275" y="95">2 Extract</text><text x="275" y="117">read-only</text>
+    <rect x="380" y="60" width="150" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="455" y="95">3 Optional</text><text x="455" y="117">schema metadata</text>
+    <rect x="560" y="60" width="150" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="635" y="95">4 Reason + tag</text><text x="635" y="117">evidence</text>
+    <rect x="740" y="60" width="200" height="80" rx="10" fill="#fff0d6" stroke="#0f2a3d"/><text x="840" y="95">5 Injection and</text><text x="840" y="117">DML triage (data only)</text>
+    <rect x="970" y="60" width="200" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="1070" y="95">6 Draft from</text><text x="1070" y="117">template</text>
+    <rect x="970" y="250" width="200" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="1070" y="285">7 Self-check and</text><text x="1070" y="307">Completeness Score</text>
+    <rect x="620" y="250" width="280" height="80" rx="10" fill="#ffd9d2" stroke="#0f2a3d"/><text x="760" y="285">8 Human gate:</text><text x="760" y="307">approve plan before Write</text>
+    <rect x="260" y="250" width="280" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="400" y="285">9 Write docs + lineage.json</text><text x="400" y="307">run summary, decision log</text>
+  </g>
+  <g stroke="#0f2a3d" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M170 100 H198"/><path d="M350 100 H378"/><path d="M530 100 H558"/><path d="M710 100 H738"/><path d="M940 100 H968"/>
+    <path d="M1070 140 V248"/><path d="M968 290 H902"/><path d="M618 290 H542"/>
+  </g>
+</svg>
+

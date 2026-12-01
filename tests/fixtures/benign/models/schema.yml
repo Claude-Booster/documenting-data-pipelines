@@ -1,0 +1,13 @@
+version: 2
+sources:
+  - name: crm
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after: {count: 12, period: hour}
+    tables:
+      - name: customers
+        description: CRM customers
+models:
+  - name: fct_orders
+    meta:
+      owner: data-platform

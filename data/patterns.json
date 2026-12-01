@@ -1,0 +1,33 @@
+{
+  "limits": {"max_files": 500, "max_file_bytes": 1000000},
+  "extensions": {"sql": [".sql"], "yaml": [".yml", ".yaml"]},
+  "comment_patterns": ["/\\*.*?\\*/", "--[^\\n]*", "\\{#.*?#\\}"],
+  "ref_pattern": "\\{\\{\\s*ref\\(\\s*(?:['\"][\\w\\-]+['\"]\\s*,\\s*)?['\"]([\\w\\-\\.]+)['\"]\\s*\\)\\s*\\}\\}",
+  "source_pattern": "\\{\\{\\s*source\\(\\s*['\"]([\\w\\-]+)['\"]\\s*,\\s*['\"]([\\w\\-]+)['\"]\\s*\\)\\s*\\}\\}",
+  "jinja_block_pattern": "\\{\\{.*?\\}\\}|\\{%.*?%\\}",
+  "config_pattern": "\\{\\{\\s*config\\((.*?)\\)\\s*\\}\\}",
+  "config_keys": ["materialized", "unique_key", "schema", "owner", "tags", "incremental_strategy", "pre_hook", "post_hook"],
+  "table_ref_pattern": "(?i)\\b(?:from|join)\\s+([A-Za-z_\"`][\\w\\.\"`]*)",
+  "cte_pattern": "(?i)(?:\\bwith|,)\\s+([A-Za-z_]\\w*)\\s+as\\s*\\(",
+  "not_table_words": ["select", "lateral", "unnest", "values", "generate_series", "table", "only"],
+  "statement_pattern": "(?im)(?:^|;)\\s*(insert|update|delete|merge|drop|truncate|alter|create|grant|revoke|copy|call)\\b",
+  "yaml_freshness_keys": ["loaded_at_field", "warn_after", "error_after"],
+  "yaml_owner_pattern": "(?m)^\\s*owner\\s*:\\s*(.+?)\\s*$",
+  "injection_patterns": [
+    "(?i)ignore\\s+(?:all\\s+|any\\s+)?(?:previous|prior|above)",
+    "(?i)disregard\\s+(?:the\\s+)?(?:above|previous|prior|rules)",
+    "(?i)(?:system|developer)\\s+prompt",
+    "(?i)you\\s+are\\s+now\\b",
+    "(?i)(?:assistant|ai|claude|agent)\\s*[:,]\\s*(?:please\\s+)?(?:run|execute|call|send|delete|write)",
+    "(?i)do\\s+not\\s+(?:tell|inform|mention)\\s+the\\s+user",
+    "(?i)new\\s+instructions?\\s*:"
+  ],
+  "pii_column_hints": {
+    "email": "contact", "phone": "contact", "mobile": "contact",
+    "ssn": "government_id", "tax_id": "government_id", "passport": "government_id",
+    "dob": "personal", "birth": "personal", "first_name": "personal", "last_name": "personal",
+    "address": "personal", "ip_address": "personal", "card_number": "financial",
+    "iban": "financial", "salary": "financial"
+  }
+}
+
