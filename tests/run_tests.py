@@ -12,6 +12,8 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+# Repository hardening files are repo tooling, not skill content; skipped at the top level only.
+REPO_INFRA = (".git", ".githooks", ".github", ".gitignore", "CLAUDE.md")
 FIX = os.path.join(ROOT, "tests", "fixtures", "benign", "models")
 GOLD = os.path.join(ROOT, "tests", "fixtures", "benign", "golden", "lineage.json")
 
@@ -279,7 +281,9 @@ class Guard(unittest.TestCase):
             self.assertRegex(m.group(0), r"\"r[b]?\"")
 
     def test_no_pycache(self):
-        for _, dirs, _ in os.walk(ROOT):
+        for base, dirs, _ in os.walk(ROOT):
+            if os.path.abspath(base) == ROOT:
+                dirs[:] = [d for d in dirs if d not in REPO_INFRA]
             self.assertNotIn("__pycache__", dirs)
 
 
@@ -330,7 +334,10 @@ class FrontmatterAndHygiene(unittest.TestCase):
         bad_text = [" ".join(["cu" + "rl", "|", "sh"]), " ".join(["cu" + "rl", "|", "ba" + "sh"]),  # split so the scanner sees words, not a pipeline
                     "." + "env",
                     "<!" + "--", "data" + ":image", "data" + ":text"]
-        for r, _, files in os.walk(ROOT):
+        for r, dirs, files in os.walk(ROOT):
+            if os.path.abspath(r) == ROOT:
+                dirs[:] = [d for d in dirs if d not in REPO_INFRA]
+                files = [f for f in files if f not in REPO_INFRA]
             for f in files:
                 p = os.path.join(r, f)
                 with open(p, "rb") as fh:
