@@ -53,7 +53,7 @@ Helper (or equivalent Read/Grep) output: edges `raw.shop.orders -> stg_orders ->
 - Metadata only; no row data. Writes limited to the docs directory, after human approval.
 - Helper script: stdlib only, fixed single argument, read-only opens, patterns in `data/patterns.json`.
 - Sensitivity hints are name-based and labelled unconfirmed.
-- SkillSpector static scan: 0 findings, risk 0 SAFE (full folder scan, no baseline needed).
+- SkillSpector static and LLM-stage scan of the release tree: 0 findings, risk 0 SAFE (full folder scan, no baseline needed).
 
 ## Composability
 

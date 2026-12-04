@@ -12,7 +12,7 @@ Malicious-style inputs (injection, DML, binary) are built at test time in temp d
 Command: scan_skill.py on the full skill folder, static mode, no baseline.
 First run: 7 findings (test file string fragments, importlib loader use, eval wording, unlinked path in SKILL.md). All fixed in the code or wording, not baselined.
 Intermediate run after fixes: 1 MEDIUM (wording in SKILL.md), reworded. Final run: findings 0, suppressed 0, risk 0 SAFE, completeness complete.
-LLM stage not run (coordinator runs it).
+LLM stage: complete. Static and LLM-stage scan of the release tree: 0 findings, SAFE.
 
 
 
