@@ -9,10 +9,10 @@ Coverage: positive (golden lineage JSON, edges, derived columns, config/YAML/sen
 Malicious-style inputs (injection, DML, binary) are built at test time in temp directories; no such fixtures are committed.
 
 ## SkillSpector static scan
-Command: scan_skill.py on the full skill folder, static mode, no baseline.
+Command: scan_skill.py on the full skill folder, static mode, no baseline (the earlier runs below).
 First run: 7 findings (test file string fragments, importlib loader use, eval wording, unlinked path in SKILL.md). All fixed in the code or wording, not baselined.
 Intermediate run after fixes: 1 MEDIUM (wording in SKILL.md), reworded. Final run: findings 0, suppressed 0, risk 0 SAFE, completeness complete.
-LLM stage: complete. Static and LLM-stage scan of the release tree: 0 findings, SAFE.
+LLM stage: complete (SkillSpector 2.13.8, static and LLM re-scan of the release tree, 20 of 20 files): 0 findings, risk 0 SAFE.
 
 
 
